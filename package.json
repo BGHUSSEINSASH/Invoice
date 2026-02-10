@@ -1,0 +1,17 @@
+{
+  "name": "invoice-desktop",
+  "version": "1.0.0",
+  "main": "main.js",
+  "description": "Local desktop invoice app",
+  "scripts": {
+    "start": "electron .",
+    "shortcut": "powershell -ExecutionPolicy Bypass -File create-shortcut.ps1"
+  },
+  "devDependencies": {
+    "electron": "^30.0.0",
+    "electron-rebuild": "^3.2.9"
+  },
+  "dependencies": {
+    "better-sqlite3": "^11.5.0"
+  }
+}

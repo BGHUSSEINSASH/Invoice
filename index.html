@@ -1,0 +1,667 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Invoice</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="page">
+      <aside class="settings">
+        <h3>لوحة التحكم</h3>
+        <label>صورة اللوغو
+          <input id="company-logo-image" type="file" accept="image/*" />
+        </label>
+        <label>اسم الشركة
+          <input id="company-name" type="text" value="Pixel Mart" />
+        </label>
+        <label>وصف الشركة
+          <input id="company-tagline" type="text" value="Creative design house" />
+        </label>
+        <label>الهاتف
+          <input id="company-phone" type="text" value="+000 12345 6789" />
+        </label>
+        <label>الايميل
+          <input id="company-email" type="text" value="info@yourmail.com" />
+        </label>
+        <label>الموقع
+          <input id="company-website" type="text" value="urwebsite.com" />
+        </label>
+        <label>العنوان
+          <input id="company-address" type="text" value="Street Address write Here,100" />
+        </label>
+        <label>اللوغو (حرفين)
+          <input id="company-logo" type="text" value="P" maxlength="2" />
+        </label>
+        <label>الختم
+          <input id="company-stamp" type="file" accept="image/*" />
+        </label>
+        <label>التوقيع
+          <input id="company-signature" type="file" accept="image/*" />
+        </label>
+        <label>لون النظام
+          <input id="theme-color" type="color" value="#1e637f" />
+        </label>
+        <label>شكل الفاتورة
+          <select id="layout-style">
+            <option value="classic" selected>كلاسيك</option>
+            <option value="card">بطاقات</option>
+            <option value="outline">حدود واضحة</option>
+            <option value="minimal">بسيط</option>
+            <option value="stripe">شريط علوي/سفلي</option>
+            <option value="shadow">ظل ناعم</option>
+            <option value="compact">مضغوط</option>
+            <option value="airy">واسع</option>
+            <option value="rounded">حواف دائرية</option>
+            <option value="sharp">حواف حادة</option>
+            <option value="glass">زجاجي</option>
+            <option value="split">فاصل جانبي</option>
+          </select>
+        </label>
+        <label>شكل الخطوط داخل الفاتورة
+          <select id="border-style">
+            <option value="solid" selected>خط متصل</option>
+            <option value="dashed">خط متقطع</option>
+            <option value="dotted">خط منقط</option>
+            <option value="double">خط مزدوج</option>
+          </select>
+        </label>
+        <label>العملة
+          <select id="currency">
+            <option value="USD" selected>USD $</option>
+            <option value="IQD">IQD د.ع</option>
+          </select>
+        </label>
+        <small>يتم حفظ كل فاتورة عند الضغط على حفظ.</small>
+      </aside>
+      <section class="invoice">
+        <header class="invoice__header">
+          <div class="brand">
+            <div class="brand__logo" id="brand-logo">DH</div>
+            <div class="brand__text">
+              <h1 id="brand-name" contenteditable="true">DHOW</h1>
+              <p id="brand-tagline" contenteditable="true">MARCOM AGENCY</p>
+            </div>
+          </div>
+          <div class="title" contenteditable="true">INVOICE</div>
+        </header>
+        <div class="invoice__divider"></div>
+
+        <div class="invoice__actions">
+          <button type="button" class="action-btn" data-action="new">فاتورة جديدة</button>
+          <button type="button" class="action-btn" data-action="print">طباعة / PDF</button>
+          <button type="button" class="action-btn" data-action="excel">حفظ Excel</button>
+          <button type="button" class="action-btn" data-action="save">حفظ</button>
+          <button type="button" class="action-btn" data-action="add-row">اضافة بند</button>
+          <button type="button" class="action-btn" data-action="remove-row">حذف آخر بند</button>
+        </div>
+
+        <section class="invoice__top">
+          <div class="invoice__to">
+            <h3 contenteditable="true">Invoiced To</h3>
+            <div class="kv">
+              <span contenteditable="true">Company Name</span>
+              <strong id="client-name" contenteditable="true">Middle East Law Firm</strong>
+            </div>
+            <div class="kv">
+              <span contenteditable="true">Address</span>
+              <strong id="client-address" contenteditable="true">Iraq- Baghdad</strong>
+            </div>
+            <div class="kv">
+              <span contenteditable="true">Contact Person</span>
+              <strong id="client-contact" contenteditable="true">Dima Sindyan</strong>
+            </div>
+            <div class="kv">
+              <span contenteditable="true">Contact Number</span>
+              <strong id="client-phone" contenteditable="true">+961-71 576 346</strong>
+            </div>
+            <div class="kv">
+              <span contenteditable="true">Email ID</span>
+              <strong id="client-email" contenteditable="true">office.manager@modeastls.com</strong>
+            </div>
+          </div>
+
+          <div class="invoice__meta">
+            <div class="meta-card">
+              <div class="meta-label" contenteditable="true">Invoice No</div>
+              <div class="meta-value" id="invoice-number" contenteditable="true">DH-UAE-2026-1009</div>
+            </div>
+            <div class="meta-card">
+              <div class="meta-label" contenteditable="true">Date</div>
+              <div class="meta-value" id="invoice-date" contenteditable="true">22-Jan-26</div>
+            </div>
+            <div class="meta-card">
+              <div class="meta-label" contenteditable="true">Quotation No.</div>
+              <div class="meta-value" id="quotation-number" contenteditable="true"></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="invoice__table">
+          <div class="table-head">
+            <div contenteditable="true">SLNo</div>
+            <div contenteditable="true">Description(s)</div>
+            <div contenteditable="true">Total Amount</div>
+          </div>
+          <div class="table-body">
+            <div class="table-row" data-row>
+              <div class="center row-index" contenteditable="true">1</div>
+              <div>
+                <p class="desc-title" contenteditable="true">Stage One branding services: logo enhancement, color palette, typography, stamp, email signature, letterhead, company profile, and business card.</p>
+                <div class="desc-lines">
+                  <div class="desc-line">
+                    <span contenteditable="true">Total Project Cost</span>
+                    <strong contenteditable="true">AED 9,180.000</strong>
+                  </div>
+                  <div class="desc-line">
+                    <span contenteditable="true">Initial Payment on approval / confirmation</span>
+                    <strong contenteditable="true">AED 5,500.000</strong>
+                  </div>
+                </div>
+              </div>
+              <div class="amount-cell">
+                <span class="currency-label" data-currency-label>AED</span>
+                <input class="cell-input amount-input" data-amount type="number" min="0" step="0.001" value="5500" />
+              </div>
+            </div>
+          </div>
+          <div class="table-total">
+            <span contenteditable="true">Total Amount</span>
+            <strong data-grand>AED 5,500.000</strong>
+          </div>
+        </section>
+
+        <section class="invoice__notes">
+          <div class="section-title" contenteditable="true">Comments or Special Instructions</div>
+          <div class="notes-body">
+            <strong contenteditable="true">Payment Terms:</strong>
+            <ol>
+              <li contenteditable="true">AED 5,500 to be paid upon confirmation/approval of the scope.</li>
+              <li contenteditable="true">AED 3,680 to be paid upon completion/accomplishment of the agreed scope.</li>
+            </ol>
+          </div>
+        </section>
+
+        <section class="invoice__bank">
+          <div class="bank-details">
+            <div class="section-title" contenteditable="true">Bank Details for Invoice Settlement</div>
+            <table class="bank-table">
+              <tbody>
+                <tr><th contenteditable="true">Bank Name</th><td contenteditable="true">The National Bank of Ras Al Khaimah (P.S.C.)</td></tr>
+                <tr><th contenteditable="true">Branch Name</th><td contenteditable="true">Oud Metha</td></tr>
+                <tr><th contenteditable="true">Branch Address</th><td contenteditable="true">Sultan Business Centre, Oud Metha, Dubai, UAE</td></tr>
+                <tr><th contenteditable="true">Account Name</th><td contenteditable="true">Dhow Marcom Advertising LLC</td></tr>
+                <tr><th contenteditable="true">Account Address (Company)</th><td contenteditable="true">P.O. Box 4464, RAK, UAE</td></tr>
+                <tr><th contenteditable="true">Account Number</th><td contenteditable="true">0553507118001</td></tr>
+                <tr><th contenteditable="true">IBAN</th><td contenteditable="true">AE79 0400 0000 5535 0711 8001</td></tr>
+                <tr><th contenteditable="true">Swift Code</th><td contenteditable="true">NRAKAEAKXXX</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="signature-block">
+            <div class="signature-title" contenteditable="true">DHOW MARCOM ADVERTISING LLC</div>
+            <div class="signature-seal">
+              <img id="stamp-image" class="stamp" alt="الختم" />
+            </div>
+            <div class="signature">
+              <div class="signature__line"></div>
+              <img id="signature-image" class="signature__image" alt="التوقيع" />
+              <strong class="authorized-name" contenteditable="true">Authorized Person</strong>
+              <span class="authorized-title" contenteditable="true">Finance Manager</span>
+              <span class="signature-caption" contenteditable="true">Signature & Company Stamp</span>
+            </div>
+          </div>
+        </section>
+
+        <footer class="invoice__footer">
+          <div id="footer-address" contenteditable="true">UAE - RAS AL KHAIMAH OMAN ST. P.O. BOX 4464</div>
+          <div id="footer-license" contenteditable="true">License Number 60811</div>
+        </footer>
+      </section>
+    </main>
+    <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+    <script>
+            const printInvoice = async () => {
+              if (window.invoiceAPI?.printInvoice) {
+                try {
+                  await window.invoiceAPI.printInvoice();
+                  return;
+                } catch {
+                  // fallback to browser print
+                }
+              }
+              window.print();
+            };
+      let currency = "USD";
+
+      const currencySymbol = () => {
+        if (currency === "IQD") return "د.ع";
+        return "$";
+      };
+      const currencyFormat = (value) => {
+        const num = Number.isFinite(value) ? value : 0;
+        if (currency === "IQD") return `${num.toFixed(0)} ${currencySymbol()}`;
+        return `${currencySymbol()} ${num.toFixed(2)}`;
+      };
+
+      const parseValue = (input) => {
+        const value = parseFloat(input?.value || "0");
+        return Number.isFinite(value) ? value : 0;
+      };
+
+      const updateTotals = () => {
+        const rows = document.querySelectorAll("[data-row]");
+        let subtotal = 0;
+
+        rows.forEach((row) => {
+          const amount = parseValue(row.querySelector("[data-amount]"));
+          subtotal += amount;
+        });
+
+        const grandEl = document.querySelector("[data-grand]");
+        if (grandEl) grandEl.textContent = currencyFormat(subtotal);
+
+        document.querySelectorAll("[data-currency-label]").forEach((label) => {
+          label.textContent = currencySymbol();
+        });
+      };
+
+      document.addEventListener("input", (event) => {
+        if (event.target.matches("[data-amount]")) {
+          updateTotals();
+        }
+      });
+
+      const generateInvoiceNumber = () => {
+        const now = new Date();
+        const year = now.getFullYear();
+        const rand = String(Math.floor(1000 + Math.random() * 9000));
+        return `DH-UAE-${year}-${rand}`;
+      };
+
+      const setInvoiceNumber = () => {
+        const invoiceEl = document.getElementById("invoice-number");
+        if (invoiceEl) invoiceEl.textContent = generateInvoiceNumber();
+      };
+
+      const setInvoiceDate = () => {
+        const dateEl = document.getElementById("invoice-date");
+        if (!dateEl) return;
+        const now = new Date();
+        const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+        const formatted = `${String(now.getDate()).padStart(2, "0")}-${months[now.getMonth()]}-${String(
+          now.getFullYear()
+        ).slice(-2)}`;
+        dateEl.textContent = formatted;
+      };
+
+      const openDb = () =>
+        new Promise((resolve, reject) => {
+          const request = indexedDB.open("invoiceDB", 1);
+          request.onupgradeneeded = () => {
+            const db = request.result;
+            if (!db.objectStoreNames.contains("invoices")) {
+              db.createObjectStore("invoices", { keyPath: "id", autoIncrement: true });
+            }
+          };
+          request.onsuccess = () => resolve(request.result);
+          request.onerror = () => reject(request.error);
+        });
+
+      const saveToDb = async (data) => {
+        const db = await openDb();
+        return new Promise((resolve, reject) => {
+          const tx = db.transaction("invoices", "readwrite");
+          tx.objectStore("invoices").add(data);
+          tx.oncomplete = () => resolve(true);
+          tx.onerror = () => reject(tx.error);
+        });
+      };
+
+      const exportToExcel = () => {
+        const rows = Array.from(document.querySelectorAll("[data-row]"));
+        const data = rows.map((row) => {
+          const title = row.querySelector(".desc-title")?.textContent?.trim() || "";
+          const amount = parseValue(row.querySelector("[data-amount]"));
+          return {
+            Item: title,
+            Amount: amount,
+            Currency: currency,
+          };
+        });
+
+        const grand = parseFloat(document.querySelector("[data-grand]")?.textContent?.replace(/[^0-9.]/g, "")) || 0;
+
+        const summary = [{ Item: "Total Amount", Total: grand }];
+
+        const wb = XLSX.utils.book_new();
+        const wsData = XLSX.utils.json_to_sheet(data);
+        const wsSummary = XLSX.utils.json_to_sheet(summary);
+        XLSX.utils.book_append_sheet(wb, wsData, "Items");
+        XLSX.utils.book_append_sheet(wb, wsSummary, "Summary");
+        XLSX.writeFile(wb, `invoice-${document.getElementById("invoice-number")?.textContent || ""}.xlsx`);
+      };
+
+      const collectInvoiceData = () => {
+        const rows = Array.from(document.querySelectorAll("[data-row]")).map((row) => ({
+          title: row.querySelector(".desc-title")?.textContent?.trim() || "",
+          amount: parseValue(row.querySelector("[data-amount]")),
+        }));
+        return {
+          invoiceNumber: document.getElementById("invoice-number")?.textContent || "",
+          clientName: document.getElementById("client-name")?.textContent?.trim() || "",
+          contactPerson: document.getElementById("client-contact")?.textContent?.trim() || "",
+          currency,
+          totals: {
+            grand: document.querySelector("[data-grand]")?.textContent || "",
+          },
+          company: {
+            name: document.getElementById("brand-name")?.textContent || "",
+            tagline: document.getElementById("brand-tagline")?.textContent || "",
+            phone: "",
+            email: document.getElementById("client-email")?.textContent || "",
+            website: "",
+            address: document.getElementById("footer-address")?.textContent || "",
+            logo: document.getElementById("brand-logo")?.textContent || "",
+          },
+          items: rows,
+          savedAt: new Date().toISOString(),
+        };
+      };
+
+      const saveInvoice = () => {
+        const data = collectInvoiceData();
+        const existing = JSON.parse(localStorage.getItem("invoices") || "[]");
+        existing.push(data);
+        localStorage.setItem("invoices", JSON.stringify(existing));
+
+        saveToDb(data).catch(() => {});
+
+        const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = `invoice-${data.invoiceNumber || ""}.json`;
+        a.click();
+        URL.revokeObjectURL(a.href);
+      };
+
+      const applySettings = () => {
+        const name = document.getElementById("company-name")?.value || "";
+        const tagline = document.getElementById("company-tagline")?.value || "";
+        const phone = document.getElementById("company-phone")?.value || "";
+        const email = document.getElementById("company-email")?.value || "";
+        const website = document.getElementById("company-website")?.value || "";
+        const address = document.getElementById("company-address")?.value || "";
+        const logo = document.getElementById("company-logo")?.value || "";
+        const logoImage = document.getElementById("company-logo-image")?.dataset?.image || "";
+        const stampImage = document.getElementById("company-stamp")?.dataset?.image || "";
+        const signatureImage = document.getElementById("company-signature")?.dataset?.image || "";
+        const themeColor = document.getElementById("theme-color")?.value || "#1e637f";
+        const layoutStyle = document.getElementById("layout-style")?.value || "classic";
+        const borderStyle = document.getElementById("border-style")?.value || "solid";
+
+        const brandName = document.getElementById("brand-name");
+        const brandTagline = document.getElementById("brand-tagline");
+        const footerAddress = document.getElementById("footer-address");
+        const brandLogo = document.getElementById("brand-logo");
+        const emailLine = document.getElementById("client-email");
+        const quotationEl = document.getElementById("quotation-number");
+        const contactEl = document.getElementById("client-contact");
+        const signatureEl = document.getElementById("signature-image");
+        const stampEl = document.getElementById("stamp-image");
+
+        if (brandName) brandName.textContent = name;
+        if (brandTagline) brandTagline.textContent = tagline;
+        if (footerAddress) footerAddress.textContent = address;
+        if (brandLogo) {
+          if (logoImage) {
+            brandLogo.innerHTML = `<img src="${logoImage}" alt="Logo" />`;
+          } else {
+            brandLogo.textContent = logo;
+          }
+        }
+        if (emailLine) emailLine.textContent = email;
+        if (signatureEl) {
+          signatureEl.src = signatureImage;
+          signatureEl.style.display = signatureImage ? "block" : "none";
+        }
+        if (stampEl) {
+          stampEl.src = stampImage;
+          stampEl.style.display = stampImage ? "block" : "none";
+        }
+
+        if (quotationEl && contactEl) {
+          quotationEl.textContent = contactEl.textContent?.trim() || "";
+        }
+
+        document.documentElement.style.setProperty("--primary", themeColor);
+        document.documentElement.style.setProperty("--primary-dark", shadeColor(themeColor, -18));
+        document.documentElement.style.setProperty("--primary-light", shadeColor(themeColor, 12));
+
+        document.documentElement.style.setProperty("--line-style", borderStyle);
+        document.documentElement.style.setProperty("--line-width", borderStyle === "double" ? "3px" : "1px");
+        const invoice = document.querySelector(".invoice");
+        if (invoice) {
+          invoice.classList.remove(
+            "layout-classic",
+            "layout-card",
+            "layout-outline",
+            "layout-minimal",
+            "layout-stripe",
+            "layout-shadow",
+            "layout-compact",
+            "layout-airy",
+            "layout-rounded",
+            "layout-sharp",
+            "layout-glass",
+            "layout-split"
+          );
+          invoice.classList.add(`layout-${layoutStyle}`);
+        }
+      };
+
+      const persistSettings = () => {
+        const data = {
+          name: document.getElementById("company-name")?.value || "",
+          tagline: document.getElementById("company-tagline")?.value || "",
+          phone: document.getElementById("company-phone")?.value || "",
+          email: document.getElementById("company-email")?.value || "",
+          website: document.getElementById("company-website")?.value || "",
+          address: document.getElementById("company-address")?.value || "",
+          logoText: document.getElementById("company-logo")?.value || "",
+          logoImage: document.getElementById("company-logo-image")?.dataset?.image || "",
+          stampImage: document.getElementById("company-stamp")?.dataset?.image || "",
+          signatureImage: document.getElementById("company-signature")?.dataset?.image || "",
+          themeColor: document.getElementById("theme-color")?.value || "#1e637f",
+          layoutStyle: document.getElementById("layout-style")?.value || "classic",
+          borderStyle: document.getElementById("border-style")?.value || "solid",
+          currency,
+        };
+        localStorage.setItem("invoice-settings", JSON.stringify(data));
+      };
+
+      const loadSettings = () => {
+        const raw = localStorage.getItem("invoice-settings");
+        if (!raw) return;
+        const data = JSON.parse(raw);
+        const setValue = (id, value) => {
+          const el = document.getElementById(id);
+          if (el && typeof value === "string") el.value = value;
+        };
+        setValue("company-name", data.name || "");
+        setValue("company-tagline", data.tagline || "");
+        setValue("company-phone", data.phone || "");
+        setValue("company-email", data.email || "");
+        setValue("company-website", data.website || "");
+        setValue("company-address", data.address || "");
+        setValue("company-logo", data.logoText || "");
+        setValue("theme-color", data.themeColor || "#1e637f");
+        setValue("layout-style", data.layoutStyle || "classic");
+        setValue("border-style", data.borderStyle || "solid");
+
+        const logoImageInput = document.getElementById("company-logo-image");
+        const stampInput = document.getElementById("company-stamp");
+        const signatureInput = document.getElementById("company-signature");
+        if (logoImageInput) logoImageInput.dataset.image = data.logoImage || "";
+        if (stampInput) stampInput.dataset.image = data.stampImage || "";
+        if (signatureInput) signatureInput.dataset.image = data.signatureImage || "";
+
+        if (data.currency) {
+          currency = data.currency;
+          const currencySelect = document.getElementById("currency");
+          if (currencySelect) currencySelect.value = data.currency;
+        }
+      };
+
+      const shadeColor = (color, percent) => {
+        const num = parseInt(color.replace("#", ""), 16);
+        const amt = Math.round(2.55 * percent);
+        const r = (num >> 16) + amt;
+        const g = ((num >> 8) & 0x00ff) + amt;
+        const b = (num & 0x0000ff) + amt;
+        return (
+          "#" +
+          (
+            0x1000000 +
+            (r < 255 ? (r < 0 ? 0 : r) : 255) * 0x10000 +
+            (g < 255 ? (g < 0 ? 0 : g) : 255) * 0x100 +
+            (b < 255 ? (b < 0 ? 0 : b) : 255)
+          )
+            .toString(16)
+            .slice(1)
+        );
+      };
+
+      const handleImageInput = (inputId) => {
+        const input = document.getElementById(inputId);
+        if (!input) return;
+        input.addEventListener("change", () => {
+          const file = input.files?.[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = () => {
+            input.dataset.image = reader.result;
+            applySettings();
+            persistSettings();
+          };
+          reader.readAsDataURL(file);
+        });
+      };
+
+      const updateRowNumbers = () => {
+        document.querySelectorAll("[data-row]").forEach((row, index) => {
+          const cell = row.querySelector(".row-index");
+          if (cell) cell.textContent = String(index + 1);
+        });
+      };
+
+      const addRow = () => {
+        const tableBody = document.querySelector(".table-body") || document.querySelector(".invoice__table");
+        if (!tableBody) return;
+        const rows = tableBody.querySelectorAll("[data-row]");
+        const index = rows.length + 1;
+        const row = document.createElement("div");
+        row.className = "table-row";
+        row.setAttribute("data-row", "");
+        row.innerHTML = `
+          <div class="center row-index" contenteditable="true">${index}</div>
+          <div>
+            <p class="desc-title" contenteditable="true">New Item</p>
+            <div class="desc-lines">
+              <div class="desc-line">
+                <span contenteditable="true">Description line</span>
+                <strong contenteditable="true">AED 0.000</strong>
+              </div>
+            </div>
+          </div>
+          <div class="amount-cell">
+            <span class="currency-label" data-currency-label>${currencySymbol()}</span>
+            <input class="cell-input amount-input" data-amount type="number" min="0" step="0.001" value="0" />
+          </div>
+        `;
+        tableBody.appendChild(row);
+        updateRowNumbers();
+        updateTotals();
+      };
+
+      const removeRow = () => {
+        const rows = document.querySelectorAll("[data-row]");
+        if (rows.length > 1) {
+          rows[rows.length - 1].remove();
+          updateRowNumbers();
+          updateTotals();
+        }
+      };
+
+      document.querySelectorAll(".action-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const action = btn.getAttribute("data-action");
+          if (action === "new") {
+            setInvoiceNumber();
+          }
+          if (action === "print") {
+            setInvoiceNumber();
+            printInvoice();
+          }
+          if (action === "excel") {
+            setInvoiceNumber();
+            exportToExcel();
+          }
+          if (action === "save") {
+            setInvoiceNumber();
+            saveInvoice();
+          }
+          if (action === "add-row") {
+            addRow();
+          }
+          if (action === "remove-row") {
+            removeRow();
+          }
+        });
+      });
+
+      document.getElementById("currency")?.addEventListener("change", (e) => {
+        currency = e.target.value;
+        updateTotals();
+        persistSettings();
+      });
+
+
+
+      document.querySelectorAll(".settings input").forEach((input) => {
+        input.addEventListener("input", applySettings);
+        input.addEventListener("input", persistSettings);
+      });
+
+      document.querySelectorAll(".settings select").forEach((select) => {
+        select.addEventListener("change", applySettings);
+        select.addEventListener("change", persistSettings);
+      });
+
+      document.getElementById("client-contact")?.addEventListener("input", () => {
+        const quotationEl = document.getElementById("quotation-number");
+        const contactEl = document.getElementById("client-contact");
+        if (quotationEl && contactEl) {
+          quotationEl.textContent = contactEl.textContent?.trim() || "";
+        }
+      });
+
+      handleImageInput("company-logo-image");
+      handleImageInput("company-stamp");
+      handleImageInput("company-signature");
+
+      window.addEventListener("beforeprint", () => {
+        setInvoiceNumber();
+        setInvoiceDate();
+      });
+
+      setInvoiceNumber();
+      setInvoiceDate();
+      loadSettings();
+      applySettings();
+      updateTotals();
+      persistSettings();
+    </script>
+  </body>
+</html>
